@@ -1,0 +1,29 @@
+<section class="view-page" *ngIf="assessment; else emptyState">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Assessment Builder</p>
+      <h2>Assessment Details</h2>
+    </div>
+    <a class="secondary-btn" routerLink="/assessments">Back to List</a>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-row"><span>Assessment Code</span><strong>{{ assessment.assessmentCode }}</strong></div>
+    <div class="detail-row"><span>Assessment Name</span><strong>{{ assessment.assessmentName }}</strong></div>
+    <div class="detail-row"><span>Technology</span><strong>{{ assessment.technology }}</strong></div>
+    <div class="detail-row"><span>College</span><strong>{{ assessment.college }}</strong></div>
+    <div class="detail-row"><span>Duration</span><strong>{{ assessment.duration }} Minutes</strong></div>
+    <div class="detail-row"><span>Total Questions</span><strong>{{ assessment.totalQuestions }}</strong></div>
+    <div class="detail-row"><span>Passing Marks</span><strong>{{ assessment.passingMarks }}</strong></div>
+    <div class="detail-row"><span>Negative Marks</span><strong>{{ assessment.negativeMarks }}</strong></div>
+    <div class="detail-row"><span>Random Questions</span><strong>{{ assessment.randomQuestions ? 'Yes' : 'No' }}</strong></div>
+    <div class="detail-row"><span>Status</span><strong>{{ assessment.status }}</strong></div>
+    <div class="detail-row"><span>Start Date</span><strong>{{ assessment.startDate }}</strong></div>
+    <div class="detail-row"><span>End Date</span><strong>{{ assessment.endDate }}</strong></div>
+    <div class="detail-row"><span>Description</span><strong>{{ assessment.description }}</strong></div>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <div class="empty-state">Assessment not found.</div>
+</ng-template>

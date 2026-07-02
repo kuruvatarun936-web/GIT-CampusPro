@@ -1,0 +1,91 @@
+<div *ngIf="isLoading()" class="loader-wrap">
+  <app-loader label="Loading GTI insights..."></app-loader>
+</div>
+
+<div *ngIf="!isLoading() && dashboard() as dashboardData">
+  <app-page-header eyebrow="Operations Command Center" title="Welcome back, {{ getCurrentUserName() }}"></app-page-header>
+
+  <section class="hero-card">
+    <div>
+      <p class="eyebrow">{{ getGreeting() }}, {{ getCurrentUserName() }}</p>
+      <h1>Campus performance is trending upward.</h1>
+      <p>{{ getCurrentDate() }} • {{ getCurrentTime() }}</p>
+    </div>
+    <div class="hero-actions">
+      <button class="primary-btn" routerLink="/students">Register Student</button>
+      <button class="secondary-btn" routerLink="/assessments">Create Assessment</button>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <app-stat-card
+      *ngFor="let item of dashboardData.summary"
+      [label]="item.label"
+      [value]="item.value"
+      [icon]="'fa-solid ' + item.icon"
+      [trend]="item.trend"
+    ></app-stat-card>
+  </section>
+
+  <section class="content-grid">
+    <app-chart-card eyebrow="Growth" title="Student Growth" class="wide-card">
+      <canvas #growthChart></canvas>
+    </app-chart-card>
+
+    <app-chart-card eyebrow="Performance" title="Assessment Performance">
+      <canvas #assessmentChart></canvas>
+    </app-chart-card>
+
+    <app-chart-card eyebrow="Placement" title="Placement Statistics">
+      <canvas #placementChart></canvas>
+    </app-chart-card>
+
+    <app-data-card title="Recent Activities" badge="Live" class="wide-card">
+      <ul class="stack-list">
+        <li *ngFor="let activity of dashboardData.activities">
+          <div>
+            <strong>{{ activity.title }}</strong>
+            <small>{{ activity.meta }}</small>
+          </div>
+          <span>{{ activity.type }}</span>
+        </li>
+      </ul>
+    </app-data-card>
+
+    <app-data-card title="Upcoming Campus Drives" badge="Next 2 weeks">
+      <ul class="stack-list compact">
+        <li *ngFor="let drive of dashboardData.upcomingDrives">
+          <div>
+            <strong>{{ drive.company }}</strong>
+            <small>{{ drive.location }}</small>
+          </div>
+          <span>{{ drive.date }}</span>
+        </li>
+      </ul>
+    </app-data-card>
+
+    <app-data-card title="Recent Registrations" badge="Today">
+      <ul class="stack-list compact">
+        <li *ngFor="let student of dashboardData.registrations">
+          <div>
+            <strong>{{ student.name }}</strong>
+            <small>{{ student.course }}</small>
+          </div>
+          <span>{{ student.time }}</span>
+        </li>
+      </ul>
+    </app-data-card>
+
+    <app-data-card title="Latest Assessments" badge="Updated">
+      <ul class="stack-list compact">
+        <li *ngFor="let assessment of dashboardData.assessments">
+          <div>
+            <strong>{{ assessment.name }}</strong>
+            <small>{{ assessment.status }}</small>
+          </div>
+          <span>{{ assessment.score }}</span>
+        </li>
+      </ul>
+    </app-data-card>
+  </section>
+</div>

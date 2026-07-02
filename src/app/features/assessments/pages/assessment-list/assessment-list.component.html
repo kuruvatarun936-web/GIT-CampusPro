@@ -1,0 +1,97 @@
+<section class="assessment-page">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Assessment Operations</p>
+      <h2>Assessments</h2>
+    </div>
+    <a class="primary-btn" routerLink="/assessments/create">+ Create Assessment</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Total Assessments</span>
+      <strong>{{ totalAssessments }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Scheduled</span>
+      <strong>{{ scheduledAssessments }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Completed</span>
+      <strong>{{ completedAssessments }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Draft</span>
+      <strong>{{ draftAssessments }}</strong>
+    </div>
+  </div>
+
+  <div class="filters-card">
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search by name, code, college or technology" [(ngModel)]="searchText" (ngModelChange)="applyFilters()" />
+    </div>
+    <div class="filter-controls">
+      <select [(ngModel)]="selectedTechnology" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let technology of technologies.slice(1)" [value]="technology">{{ technology }}</option>
+      </select>
+      <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let status of statuses.slice(1)" [value]="status">{{ status }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Assessment Code</th>
+            <th>Assessment Name</th>
+            <th>Technology</th>
+            <th>College</th>
+            <th>Questions</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let assessment of filteredAssessments">
+            <td>{{ assessment.assessmentCode }}</td>
+            <td>{{ assessment.assessmentName }}</td>
+            <td>{{ assessment.technology }}</td>
+            <td>{{ assessment.college }}</td>
+            <td>{{ assessment.totalQuestions }}</td>
+            <td>{{ assessment.duration }} Min</td>
+            <td>
+              <span class="status-pill" [class.draft]="assessment.status === 'Draft'" [class.scheduled]="assessment.status === 'Scheduled'" [class.completed]="assessment.status === 'Completed'" [class.cancelled]="assessment.status === 'Cancelled'">{{ assessment.status }}</span>
+            </td>
+            <td>{{ assessment.startDate }}</td>
+            <td>{{ assessment.endDate }}</td>
+            <td>
+              <div class="action-group">
+                <a class="action-link" [routerLink]="['/assessments/view', assessment.id]">View</a>
+                <a class="action-link" [routerLink]="['/assessments/edit', assessment.id]">Edit</a>
+                <a class="action-link" [routerLink]="['/assessments/link', assessment.id]">Generate Link</a>
+                <button type="button" class="action-link danger" (click)="openDeleteDialog(assessment.id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <app-confirmation-dialog
+    [visible]="showDeleteDialog"
+    title="Delete assessment"
+    message="Are you sure you want to delete this assessment?"
+    (confirm)="confirmDelete()"
+    (cancel)="cancelDelete()"
+  ></app-confirmation-dialog>
+</section>

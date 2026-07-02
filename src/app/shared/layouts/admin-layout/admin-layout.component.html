@@ -1,0 +1,82 @@
+<div class="app-shell" [class.dark-theme]="theme.isDark()">
+  <aside class="sidebar" [class.collapsed]="!isSidebarOpen()">
+    <div class="brand">
+      <div class="brand-mark">GT</div>
+      <div class="brand-text">
+        <strong>GTI CampusPro</strong>
+        <span>Enterprise Portal</span>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <div class="menu-group" *ngFor="let group of menuGroups">
+        <button class="group-toggle" type="button" (click)="toggleGroup(group.label)">
+          <span><i [class]="group.icon"></i>{{ group.label }}</span>
+          <i class="fa-solid" [class.fa-chevron-down]="isGroupExpanded(group.label)" [class.fa-chevron-right]="!isGroupExpanded(group.label)"></i>
+        </button>
+
+        <div class="group-items" *ngIf="isGroupExpanded(group.label)">
+          <a
+            *ngFor="let item of group.items"
+            class="nav-item"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i [class]="item.icon"></i>
+            <span>{{ item.label }}</span>
+            <span class="badge" *ngIf="item.badge">{{ item.badge }}</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <button class="icon-button" (click)="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar-center">
+        <input class="searchbar" type="text" placeholder="Global search" />
+        <nav class="breadcrumb">
+          <span>Home</span>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>{{ currentRoute().replace('/', '') || 'Dashboard' }}</span>
+        </nav>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-button" (click)="toggleFullscreen()">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <button class="icon-button" (click)="theme.toggleTheme()">
+          <i class="fa-solid" [class.fa-moon]="!theme.isDark()" [class.fa-sun]="theme.isDark()"></i>
+        </button>
+        <button class="icon-button">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="icon-button">
+          <i class="fa-solid fa-message"></i>
+        </button>
+        <div class="profile-pill">
+          <div class="avatar">{{ getInitials() }}</div>
+          <div>
+            <strong>{{ getProfileName() }}</strong>
+            <small>{{ getRoleLabel() }}</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 GTI CampusPro. Enterprise Experience Platform.</span>
+      <button class="logout-btn" type="button" (click)="logout()">Logout</button>
+    </footer>
+  </div>
+</div>

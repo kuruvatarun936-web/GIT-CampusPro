@@ -1,0 +1,27 @@
+{
+  "summary": [
+    { "label": "Total Colleges", "value": 24, "icon": "fa-building-columns", "trend": "+8%" },
+    { "label": "Total Students", "value": 3842, "icon": "fa-user-graduate", "trend": "+12%" },
+    { "label": "Active Assessments", "value": 118, "icon": "fa-file-pen", "trend": "+6%" },
+    { "label": "Completed Assessments", "value": 980, "icon": "fa-circle-check", "trend": "+14%" },
+    { "label": "Scholarships Awarded", "value": 316, "icon": "fa-award", "trend": "+9%" },
+    { "label": "Placements", "value": 312, "icon": "fa-briefcase", "trend": "+10%" }
+  ],
+  "activities": [
+    { "title": "Assessment batch published", "meta": "10 mins ago", "type": "Assessment" },
+    { "title": "New college onboarding approved", "meta": "28 mins ago", "type": "College" },
+    { "title": "Placement drive scheduled", "meta": "1 hr ago", "type": "Placement" }
+  ],
+  "upcomingDrives": [
+    { "company": "TechNova", "date": "Jul 05", "location": "Hyderabad" },
+    { "company": "BluePeak", "date": "Jul 09", "location": "Bengaluru" }
+  ],
+  "registrations": [
+    { "name": "Riya Menon", "course": "AI Engineering", "time": "11:40 AM" },
+    { "name": "Arjun Shah", "course": "Cloud Computing", "time": "01:15 PM" }
+  ],
+  "assessments": [
+    { "name": "Data Structures", "status": "In Review", "score": "84%" },
+    { "name": "Business Communication", "status": "Ready", "score": "92%" }
+  ]
+}

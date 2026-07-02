@@ -1,0 +1,93 @@
+<section class="form-page">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Knowledge Center</p>
+      <h2>Edit Question</h2>
+    </div>
+    <a class="secondary-btn" routerLink="/question-bank">Back to List</a>
+  </div>
+
+  <form [formGroup]="questionForm" (ngSubmit)="onSubmit()" class="question-form">
+    <div class="grid two-col">
+      <label>
+        <span>Technology</span>
+        <select formControlName="technology">
+          <option value="">Select technology</option>
+          <option *ngFor="let technology of technologies" [value]="technology">{{ technology }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Category</span>
+        <input type="text" formControlName="category" />
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Difficulty</span>
+        <select formControlName="difficulty">
+          <option *ngFor="let difficulty of difficulties" [value]="difficulty">{{ difficulty }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Marks</span>
+        <input type="number" formControlName="marks" min="1" />
+      </label>
+    </div>
+
+    <label>
+      <span>Question</span>
+      <textarea formControlName="question" rows="3"></textarea>
+    </label>
+
+    <div class="grid two-col">
+      <label>
+        <span>Option A</span>
+        <input type="text" formControlName="optionA" />
+      </label>
+      <label>
+        <span>Option B</span>
+        <input type="text" formControlName="optionB" />
+      </label>
+      <label>
+        <span>Option C</span>
+        <input type="text" formControlName="optionC" />
+      </label>
+      <label>
+        <span>Option D</span>
+        <input type="text" formControlName="optionD" />
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Correct Answer</span>
+        <select formControlName="correctAnswer">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select formControlName="status">
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </label>
+    </div>
+
+    <label>
+      <span>Explanation</span>
+      <textarea formControlName="explanation" rows="3"></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="button" class="secondary-btn" routerLink="/question-bank">Cancel</button>
+      <button type="submit" class="primary-btn">Update Question</button>
+    </div>
+  </form>
+</section>

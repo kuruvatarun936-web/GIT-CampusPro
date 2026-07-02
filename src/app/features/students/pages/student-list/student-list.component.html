@@ -1,0 +1,151 @@
+<div class="page-header">
+
+    <h2>Student Management</h2>
+
+    <button class="add-btn" (click)="addStudent()">
+        + Add Student
+    </button>
+
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <h4>Total Students</h4>
+        <h2>{{totalStudents}}</h2>
+    </div>
+
+    <div class="card">
+        <h4>Active</h4>
+        <h2>{{activeStudents}}</h2>
+    </div>
+
+    <div class="card">
+        <h4>Inactive</h4>
+        <h2>{{inactiveStudents}}</h2>
+    </div>
+
+    <div class="card">
+        <h4>Average Score</h4>
+        <h2>{{averageScore}}%</h2>
+    </div>
+
+</div>
+
+<div class="filters">
+
+    <input
+        type="text"
+        placeholder="Search Student"
+        [(ngModel)]="searchText"
+        (keyup)="searchStudent()">
+
+    <select
+        [(ngModel)]="selectedCollege"
+        (change)="searchStudent()">
+
+        <option value="">All Colleges</option>
+        <option>Global Tech Institute</option>
+        <option>ABC Engineering College</option>
+        <option>XYZ College</option>
+
+    </select>
+
+    <select
+        [(ngModel)]="selectedBranch"
+        (change)="searchStudent()">
+
+        <option value="">All Branches</option>
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>IT</option>
+
+    </select>
+
+    <select
+        [(ngModel)]="selectedYear"
+        (change)="searchStudent()">
+
+        <option value="">All Years</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+
+    </select>
+
+    <select
+        [(ngModel)]="selectedStatus"
+        (change)="searchStudent()">
+
+        <option value="">All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+
+    </select>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Hall Ticket</th>
+
+<th>College</th>
+
+<th>Branch</th>
+
+<th>Technology</th>
+
+<th>Status</th>
+
+<th>Score</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let student of filteredStudents">
+
+<td>{{student.studentId}}</td>
+
+<td>{{student.fullName}}</td>
+
+<td>{{student.hallTicket}}</td>
+
+<td>{{student.college}}</td>
+
+<td>{{student.branch}}</td>
+
+<td>{{student.technology}}</td>
+
+<td>{{student.status}}</td>
+
+<td>{{student.averageScore}}%</td>
+
+<td>
+
+<button (click)="viewStudent(student.id)">View</button>
+
+<button (click)="editStudent(student.id)">Edit</button>
+
+<button (click)="deleteStudent(student)">Delete</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>

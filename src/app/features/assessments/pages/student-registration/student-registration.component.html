@@ -1,0 +1,64 @@
+<section class="registration-page">
+  <div class="hero-card">
+    <p class="eyebrow">GTI CampusPro</p>
+    <h2>Student Registration</h2>
+    <p class="subtext">Complete your profile to begin the online assessment securely.</p>
+  </div>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="continue()" class="form-card">
+    <div class="grid">
+      <label>
+        <span>Full Name</span>
+        <input formControlName="fullName" type="text" placeholder="Enter full name" />
+        <small *ngIf="shouldShowError('fullName')">{{ getFieldError('fullName') }}</small>
+      </label>
+
+      <label>
+        <span>Hall Ticket Number</span>
+        <input formControlName="hallTicketNumber" type="text" placeholder="Enter hall ticket number" />
+        <small *ngIf="shouldShowError('hallTicketNumber')">{{ getFieldError('hallTicketNumber') }}</small>
+      </label>
+
+      <label>
+        <span>Mobile Number</span>
+        <input formControlName="mobileNumber" type="tel" placeholder="Enter 10-digit mobile number" />
+        <small *ngIf="shouldShowError('mobileNumber')">{{ getFieldError('mobileNumber') }}</small>
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input formControlName="email" type="email" placeholder="Enter email address" />
+        <small *ngIf="shouldShowError('email')">{{ getFieldError('email') }}</small>
+      </label>
+
+      <label>
+        <span>College</span>
+        <input formControlName="college" type="text" placeholder="Enter college name" />
+        <small *ngIf="shouldShowError('college')">{{ getFieldError('college') }}</small>
+      </label>
+
+      <label>
+        <span>Branch</span>
+        <input formControlName="branch" type="text" placeholder="Enter branch" />
+        <small *ngIf="shouldShowError('branch')">{{ getFieldError('branch') }}</small>
+      </label>
+
+      <label>
+        <span>Year</span>
+        <select formControlName="year">
+          <option value="">Select year</option>
+          <option *ngFor="let year of yearOptions" [value]="year">{{ year }}</option>
+        </select>
+        <small *ngIf="shouldShowError('year')">{{ getFieldError('year') }}</small>
+      </label>
+    </div>
+
+    <label class="checkbox-row">
+      <input formControlName="agreedToInstructions" type="checkbox" />
+      <span>I agree to the assessment instructions.</span>
+    </label>
+    <small *ngIf="shouldShowError('agreedToInstructions')">{{ getFieldError('agreedToInstructions') }}</small>
+
+    <button type="submit" class="primary-btn" [disabled]="registrationForm.invalid || !linkData">Continue</button>
+  </form>
+</section>

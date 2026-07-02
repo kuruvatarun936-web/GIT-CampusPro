@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'bootstrap/scss/bootstrap';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+:root {
+  --bg-primary: #f4f7fb;
+  --surface-1: #ffffff;
+  --surface-2: #eef4ff;
+  --border-color: #dfe7f3;
+  --text-primary: #13233f;
+  --text-secondary: #56657d;
+  --text-muted: #8292a6;
+  --accent: #3767ff;
+  --accent-2: #11b8c7;
+}
+
+body.dark-theme {
+  --bg-primary: #07111f;
+  --surface-1: #0f1b2e;
+  --surface-2: #18253d;
+  --border-color: #23344f;
+  --text-primary: #f3f7ff;
+  --text-secondary: #adc0dc;
+  --text-muted: #7688a4;
+  --accent: #65a3ff;
+  --accent-2: #2bd9d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.page-card {
+  background: var(--surface-1);
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+}
+

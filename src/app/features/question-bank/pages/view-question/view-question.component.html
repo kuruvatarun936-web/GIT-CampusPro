@@ -1,0 +1,34 @@
+<section class="view-page" *ngIf="question; else emptyState">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Knowledge Center</p>
+      <h2>Question Details</h2>
+    </div>
+    <a class="secondary-btn" routerLink="/question-bank">Back to List</a>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-row"><span>Question ID</span><strong>#{{ question.id }}</strong></div>
+    <div class="detail-row"><span>Technology</span><strong>{{ question.technology }}</strong></div>
+    <div class="detail-row"><span>Category</span><strong>{{ question.category }}</strong></div>
+    <div class="detail-row"><span>Difficulty</span><strong>{{ question.difficulty }}</strong></div>
+    <div class="detail-row"><span>Status</span><strong>{{ question.status }}</strong></div>
+    <div class="detail-row"><span>Marks</span><strong>{{ question.marks }}</strong></div>
+    <div class="detail-row"><span>Created</span><strong>{{ question.createdDate }}</strong></div>
+    <div class="question-block">
+      <h3>{{ question.question }}</h3>
+      <ul>
+        <li>A. {{ question.optionA }}</li>
+        <li>B. {{ question.optionB }}</li>
+        <li>C. {{ question.optionC }}</li>
+        <li>D. {{ question.optionD }}</li>
+      </ul>
+      <p><strong>Correct Answer:</strong> {{ question.correctAnswer }}</p>
+      <p><strong>Explanation:</strong> {{ question.explanation }}</p>
+    </div>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <div class="empty-state">Question not found.</div>
+</ng-template>

@@ -1,0 +1,95 @@
+<section class="link-page" *ngIf="linkData; else emptyState">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Assessment Link Management</p>
+      <h2>Generate Assessment Link</h2>
+    </div>
+    <a class="secondary-btn" routerLink="/assessments">Back to List</a>
+  </div>
+
+  <div class="details-grid">
+    <div class="card">
+      <h3>Assessment Details</h3>
+      <div class="detail-row"><span>Assessment Code</span><strong>{{ linkData.assessmentCode }}</strong></div>
+      <div class="detail-row"><span>Assessment Name</span><strong>{{ linkData.assessmentName }}</strong></div>
+      <div class="detail-row"><span>Technology</span><strong>{{ linkData.technology }}</strong></div>
+      <div class="detail-row"><span>College</span><strong>{{ linkData.college }}</strong></div>
+      <div class="detail-row"><span>Duration</span><strong>{{ linkData.duration }}</strong></div>
+      <div class="detail-row"><span>Start Date</span><strong>{{ linkData.startDate }}</strong></div>
+      <div class="detail-row"><span>End Date</span><strong>{{ linkData.endDate }}</strong></div>
+      <div class="detail-row"><span>Access Code</span><strong>{{ linkData.accessCode }}</strong></div>
+      <div class="detail-row"><span>Status</span><strong>{{ linkData.published ? 'Published' : 'Disabled' }}</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+<div class="action-stack">
+
+    <button
+        type="button"
+        class="primary-btn"
+        (click)="copyLink()">
+
+        Copy Link
+
+    </button>
+
+    <button
+        type="button"
+        class="secondary-btn"
+        (click)="openTest()">
+
+        Open Test
+
+    </button>
+
+    <button
+        type="button"
+        class="secondary-btn"
+        (click)="downloadQR()">
+
+        Download QR
+
+    </button>
+
+    <button
+        type="button"
+        class="secondary-btn"
+        (click)="toggleLink()">
+
+        {{ linkData.published ? 'Disable Link' : 'Enable Link' }}
+
+    </button>
+
+    <button
+        type="button"
+        class="secondary-btn"
+        (click)="regenerateLink()">
+
+        Regenerate Link
+
+    </button>
+
+</div>
+
+<p class="message" *ngIf="copied">
+
+    {{ message }}
+
+</p>
+      <p class="message" *ngIf="copied">{{ message }}</p>
+    </div>
+  </div>
+
+  <div class="card qr-card">
+    <h3>Assessment URL</h3>
+    <p>{{ linkData.assessmentUrl }}</p>
+    <div class="qr-placeholder">
+      <div class="qr-box">QR Code Placeholder</div>
+    </div>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <div class="empty-state">Assessment link not found.</div>
+</ng-template>

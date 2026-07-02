@@ -1,0 +1,54 @@
+<section class="result-page" *ngIf="result; else emptyState">
+  <div class="hero-card">
+    <p class="eyebrow">Assessment Completed</p>
+    <h2>{{ result.studentName }}</h2>
+    <p class="subtext">{{ result.assessmentName }}</p>
+  </div>
+
+  <div class="stats-card">
+    <div class="stat-box">
+      <span>Technology</span>
+      <strong>{{ result.technology }}</strong>
+    </div>
+    <div class="stat-box">
+      <span>Score</span>
+      <strong>{{ result.score }}</strong>
+    </div>
+    <div class="stat-box">
+      <span>Correct Answers</span>
+      <strong>{{ result.correctAnswers }}</strong>
+    </div>
+    <div class="stat-box">
+      <span>Wrong Answers</span>
+      <strong>{{ result.wrongAnswers }}</strong>
+    </div>
+    <div class="stat-box">
+      <span>Unanswered</span>
+      <strong>{{ result.unanswered }}</strong>
+    </div>
+    <div class="stat-box">
+      <span>Percentage</span>
+      <strong>{{ result.percentage }}%</strong>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="detail-row"><span>Pass / Fail</span><strong>{{ result.passed ? 'PASS' : 'FAIL' }}</strong></div>
+    <div class="detail-row"><span>Time Taken</span><strong>{{ result.timeTaken }}</strong></div>
+    <div class="detail-row"><span>Submission Time</span><strong>{{ result.submittedAt | date:'medium' }}</strong></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="secondary-btn" (click)="goHome()">Back to Home</button>
+    <button type="button" class="primary-btn" (click)="downloadResult()">Download Result</button>
+  </div>
+
+  <p class="subtext" *ngIf="message">{{ message }}</p>
+</section>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <p>{{ message || 'No result is available yet.' }}</p>
+    <button type="button" class="secondary-btn" (click)="goHome()">Back to Home</button>
+  </div>
+</ng-template>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "assessmentCode": "ASM-001",
+    "assessmentName": "Python Fundamentals",
+    "college": "Global Tech Institute",
+    "technology": "Python",
+    "startDate": "2026-07-10",
+    "endDate": "2026-07-12",
+    "duration": "45 Minutes",
+    "published": true,
+    "assessmentUrl": "http://localhost:4200/test/ASM001",
+    "accessCode": "GTI2026",
+    "allowMultipleAttempts": false,
+    "randomQuestions": true
+  },
+  {
+    "id": 2,
+    "assessmentCode": "ASM-002",
+    "assessmentName": "Java OOP Assessment",
+    "college": "Lakeside Engineering College",
+    "technology": "Java",
+    "startDate": "2026-07-15",
+    "endDate": "2026-07-16",
+    "duration": "60 Minutes",
+    "published": false,
+    "assessmentUrl": "http://localhost:4200/test/ASM002",
+    "accessCode": "GTI2026",
+    "allowMultipleAttempts": true,
+    "randomQuestions": false
+  }
+]

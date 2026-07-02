@@ -1,0 +1,37 @@
+<section class="instructions-page" *ngIf="linkData; else emptyState">
+  <div class="hero-card">
+    <p class="eyebrow">Assessment Instructions</p>
+    <h2>{{ linkData.assessmentName }}</h2>
+    <p class="subtext">Please read every instruction carefully before you begin.</p>
+  </div>
+
+  <div class="info-card">
+    <div class="detail-row"><span>Technology</span><strong>{{ linkData.technology }}</strong></div>
+    <div class="detail-row"><span>College</span><strong>{{ linkData.college }}</strong></div>
+    <div class="detail-row"><span>Duration</span><strong>{{ linkData.duration }}</strong></div>
+    <div class="detail-row"><span>Total Questions</span><strong>4</strong></div>
+    <div class="detail-row"><span>Passing Marks</span><strong>12</strong></div>
+    <div class="detail-row"><span>Negative Marking</span><strong>1 mark per incorrect answer</strong></div>
+    <div class="detail-row"><span>Assessment Start Time</span><strong>{{ linkData.startDate }}</strong></div>
+    <div class="detail-row"><span>Assessment End Time</span><strong>{{ linkData.endDate }}</strong></div>
+  </div>
+
+  <div class="rules-card">
+    <h3>Assessment Rules</h3>
+    <ul>
+      <li>No page refresh is allowed.</li>
+      <li>No multiple tabs or windows.</li>
+      <li>Full screen is recommended.</li>
+      <li>The timer cannot be paused.</li>
+      <li>The assessment will auto-submit when time expires.</li>
+      <li>Each question carries marks and negative marking may apply.</li>
+    </ul>
+    <button type="button" class="primary-btn" (click)="startAssessment()">Start Assessment</button>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <p>{{ errorMessage || 'Assessment details not found.' }}</p>
+  </div>
+</ng-template>

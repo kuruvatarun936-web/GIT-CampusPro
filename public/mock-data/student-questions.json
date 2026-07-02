@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "technology": "Angular",
+    "question": "Which Angular decorator is used to declare a component?",
+    "optionA": "@Injectable",
+    "optionB": "@Component",
+    "optionC": "@Directive",
+    "optionD": "@Pipe",
+    "correctAnswer": "B",
+    "marks": 4,
+    "negativeMarks": 1
+  },
+  {
+    "id": 2,
+    "technology": "Angular",
+    "question": "Which of the following is a lifecycle hook in Angular?",
+    "optionA": "ngOnSubmit",
+    "optionB": "ngOnInit",
+    "optionC": "ngOnSave",
+    "optionD": "ngOnView",
+    "correctAnswer": "B",
+    "marks": 4,
+    "negativeMarks": 1
+  },
+  {
+    "id": 3,
+    "technology": "Java",
+    "question": "Which keyword is used to inherit a class in Java?",
+    "optionA": "implements",
+    "optionB": "extends",
+    "optionC": "inherits",
+    "optionD": "uses",
+    "correctAnswer": "B",
+    "marks": 4,
+    "negativeMarks": 1
+  },
+  {
+    "id": 4,
+    "technology": "SQL",
+    "question": "Which SQL statement is used to fetch data?",
+    "optionA": "INSERT",
+    "optionB": "UPDATE",
+    "optionC": "SELECT",
+    "optionD": "DELETE",
+    "correctAnswer": "C",
+    "marks": 4,
+    "negativeMarks": 1
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "students": [
+    { "id": "STU-001", "name": "Aarav Singh", "course": "AI Engineering", "status": "Active" },
+    { "id": "STU-002", "name": "Meera Rao", "course": "Cloud Computing", "status": "Pending" }
+  ]
+}

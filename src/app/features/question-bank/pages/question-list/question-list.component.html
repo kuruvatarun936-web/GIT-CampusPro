@@ -1,0 +1,96 @@
+<section class="question-bank-page">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Assessment Intelligence</p>
+      <h2>Question Bank</h2>
+    </div>
+    <a class="primary-btn" routerLink="/question-bank/add">+ Add Question</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Total Questions</span>
+      <strong>{{ totalQuestions }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Active Questions</span>
+      <strong>{{ activeQuestions }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Python Questions</span>
+      <strong>{{ pythonQuestions }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>Java Questions</span>
+      <strong>{{ javaQuestions }}</strong>
+    </div>
+  </div>
+
+  <div class="filters-card">
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search by question, technology or category" [(ngModel)]="searchText" (ngModelChange)="applyFilters()" />
+    </div>
+    <div class="filter-controls">
+      <select [(ngModel)]="selectedTechnology" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let technology of technologies.slice(1)" [value]="technology">{{ technology }}</option>
+      </select>
+      <select [(ngModel)]="selectedDifficulty" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let difficulty of difficulties.slice(1)" [value]="difficulty">{{ difficulty }}</option>
+      </select>
+      <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let status of statuses.slice(1)" [value]="status">{{ status }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Question ID</th>
+            <th>Technology</th>
+            <th>Difficulty</th>
+            <th>Category</th>
+            <th>Question</th>
+            <th>Marks</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let question of filteredQuestions">
+            <td>#{{ question.id }}</td>
+            <td>{{ question.technology }}</td>
+            <td>{{ question.difficulty }}</td>
+            <td>{{ question.category }}</td>
+            <td class="question-cell">{{ question.question }}</td>
+            <td>{{ question.marks }}</td>
+            <td>
+              <span class="status-pill" [class.active]="question.status === 'Active'" [class.inactive]="question.status === 'Inactive'">{{ question.status }}</span>
+            </td>
+            <td>
+              <div class="action-group">
+                <a class="action-link" [routerLink]="['/question-bank/view', question.id]">View</a>
+                <a class="action-link" [routerLink]="['/question-bank/edit', question.id]">Edit</a>
+                <button type="button" class="action-link danger" (click)="openDeleteDialog(question.id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <app-confirmation-dialog
+    [visible]="showDeleteDialog"
+    title="Delete question"
+    message="Are you sure you want to delete this question?"
+    (confirm)="confirmDelete()"
+    (cancel)="cancelDelete()"
+  ></app-confirmation-dialog>
+</section>

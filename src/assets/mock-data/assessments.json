@@ -1,0 +1,6 @@
+{
+  "assessments": [
+    { "id": "ASM-001", "name": "Java Fundamentals", "score": 86, "status": "Completed" },
+    { "id": "ASM-002", "name": "Communication Skills", "score": 91, "status": "Completed" }
+  ]
+}

@@ -1,0 +1,91 @@
+<div class="page-header">
+
+    <h2>College Management</h2>
+
+    <input
+        type="text"
+        placeholder="Search by Name / Code / City"
+        [(ngModel)]="searchText"
+        (keyup)="searchCollege()">
+
+</div>
+
+<div class="filter-container">
+
+<select
+    [(ngModel)]="selectedState"
+    (change)="searchCollege()">
+
+    <option value="">All States</option>
+    <option value="Telangana">Telangana</option>
+    <option value="Andhra Pradesh">Andhra Pradesh</option>
+
+</select>
+
+<select
+    [(ngModel)]="selectedUniversity"
+    (change)="searchCollege()">
+
+    <option value="">All Universities</option>
+    <option value="JNTUH">JNTUH</option>
+    <option value="Osmania University">Osmania University</option>
+
+</select>
+
+<select
+    [(ngModel)]="selectedStatus"
+    (change)="searchCollege()">
+
+    <option value="">All Status</option>
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+
+</select>
+
+    <button class="add-btn">
+        + Add College
+    </button>
+
+</div>
+
+<hr>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Code</th>
+
+            <th>College Name</th>
+
+            <th>University</th>
+
+            <th>City</th>
+
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let college of filteredColleges">
+
+            <td>{{college.collegeCode}}</td>
+
+            <td>{{college.collegeName}}</td>
+
+            <td>{{college.university}}</td>
+
+            <td>{{college.city}}</td>
+
+            <td>{{college.status}}</td>
+
+        </tr>
+
+    </tbody>
+
+</table>

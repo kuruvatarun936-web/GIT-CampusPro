@@ -1,0 +1,75 @@
+<section class="exam-page" *ngIf="questions.length; else loading">
+  <div class="top-bar">
+    <div>
+      <p class="eyebrow">Online Examination</p>
+      <h2>{{ currentStudent?.fullName || 'Student' }}</h2>
+      <p class="subtext">{{ linkData?.assessmentName || 'Assessment' }}</p>
+    </div>
+    <div class="timer-pill">⏱ {{ formattedTime }}</div>
+  </div>
+
+  <div class="layout-grid">
+    <div class="question-card">
+      <div class="question-meta">
+        <span>Question {{ currentIndex + 1 }} of {{ questions.length }}</span>
+        <span class="badge">{{ currentQuestion?.marks }} Marks</span>
+      </div>
+      <h3>{{ currentQuestion?.question }}</h3>
+
+      <div class="options-list" *ngIf="currentQuestion">
+        <label class="option-row" *ngFor="let option of ['A','B','C','D']">
+          <input type="radio" [name]="'answer-' + currentQuestion.id" [value]="option" [checked]="answers[currentQuestion.id] === option" (change)="selectOption(option)" />
+          <span>{{ getOptionLabel(currentQuestion, option) }}</span>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="secondary-btn" (click)="previous()" [disabled]="currentIndex === 0">Previous</button>
+        <button type="button" class="secondary-btn" (click)="next()" [disabled]="currentIndex === questions.length - 1">Next</button>
+        <button type="button" class="warning-btn" (click)="markForReview()">Mark for Review</button>
+        <button type="button" class="secondary-btn" (click)="clearAnswer()">Clear Answer</button>
+      </div>
+    </div>
+
+    <div class="palette-card">
+      <h3>Question Palette</h3>
+      <div class="palette-grid">
+        <button
+          type="button"
+          *ngFor="let question of questions; let i = index"
+          class="palette-btn"
+          [class.answered]="answers[question.id]"
+          [class.current]="i === currentIndex"
+          [class.review]="markedForReview.includes(question.id)"
+          (click)="goToQuestion(i)"
+        >
+          {{ i + 1 }}
+        </button>
+      </div>
+      <div class="legend">
+        <div><span class="legend-box answered"></span>Answered</div>
+        <div><span class="legend-box current"></span>Current</div>
+        <div><span class="legend-box review"></span>Marked</div>
+        <div><span class="legend-box"></span>Not Answered</div>
+      </div>
+      <button type="button" class="primary-btn" (click)="confirmSubmit()">Submit Assessment</button>
+    </div>
+  </div>
+
+  <div class="confirm-card" *ngIf="showConfirm">
+    <h3>Confirm Submission</h3>
+    <p>Are you sure you want to submit?</p>
+    <div class="action-row">
+      <button type="button" class="secondary-btn" (click)="cancelSubmit()">Cancel</button>
+      <button type="button" class="primary-btn" (click)="submitAssessment()">Submit</button>
+    </div>
+  </div>
+
+  <div class="confirm-card" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+</section>
+
+<ng-template #loading>
+  <div class="loading-state">Loading assessment questions...</div>
+</ng-template>

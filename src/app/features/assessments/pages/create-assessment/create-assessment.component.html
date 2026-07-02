@@ -1,0 +1,105 @@
+<section class="form-page">
+  <div class="page-header-row">
+    <div>
+      <p class="eyebrow">Assessment Builder</p>
+      <h2>Create Assessment</h2>
+    </div>
+    <a class="secondary-btn" routerLink="/assessments">Back to List</a>
+  </div>
+
+  <form [formGroup]="assessmentForm" (ngSubmit)="onSubmit()" class="assessment-form">
+    <div class="grid two-col">
+      <label>
+        <span>Assessment Name</span>
+        <input type="text" formControlName="assessmentName" placeholder="Enter assessment name" />
+        <small *ngIf="assessmentForm.get('assessmentName')?.touched && assessmentForm.get('assessmentName')?.invalid">Assessment name is required.</small>
+      </label>
+
+      <label>
+        <span>Technology</span>
+        <select formControlName="technology">
+          <option value="">Select technology</option>
+          <option *ngFor="let technology of technologies" [value]="technology">{{ technology }}</option>
+        </select>
+        <small *ngIf="assessmentForm.get('technology')?.touched && assessmentForm.get('technology')?.invalid">Technology is required.</small>
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>College</span>
+        <input type="text" formControlName="college" placeholder="Enter college name" />
+        <small *ngIf="assessmentForm.get('college')?.touched && assessmentForm.get('college')?.invalid">College is required.</small>
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select formControlName="status">
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Duration (Minutes)</span>
+        <input type="number" formControlName="duration" min="1" />
+      </label>
+
+      <label>
+        <span>Total Questions</span>
+        <input type="number" formControlName="totalQuestions" min="1" />
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Passing Marks</span>
+        <input type="number" formControlName="passingMarks" min="1" />
+      </label>
+
+      <label>
+        <span>Negative Marks</span>
+        <input type="number" formControlName="negativeMarks" min="0" step="0.25" />
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Random Questions</span>
+        <select formControlName="randomQuestions">
+          <option [ngValue]="true">Yes</option>
+          <option [ngValue]="false">No</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Assessment Code</span>
+        <input type="text" value="Auto generated" readonly />
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>
+        <span>Start Date</span>
+        <input type="date" formControlName="startDate" />
+      </label>
+
+      <label>
+        <span>End Date</span>
+        <input type="date" formControlName="endDate" />
+      </label>
+    </div>
+
+    <label>
+      <span>Description</span>
+      <textarea formControlName="description" rows="3" placeholder="Enter assessment description"></textarea>
+      <small *ngIf="assessmentForm.get('description')?.touched && assessmentForm.get('description')?.invalid">Description is required.</small>
+    </label>
+
+    <div class="form-actions">
+      <button type="button" class="secondary-btn" routerLink="/assessments">Cancel</button>
+      <button type="submit" class="primary-btn">Save Assessment</button>
+    </div>
+  </form>
+</section>
